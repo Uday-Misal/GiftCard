@@ -1,0 +1,289 @@
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+}
+
+/* ---------- APP LAYOUT ---------- */
+.app {
+  min-height: 100vh;
+  background: #f7efe5; /* cream */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  transition: background 1.2s ease;
+}
+
+/* Final pause */
+.app.final {
+  background: #f2e8dc;
+}
+
+/* ---------- SNOW ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- STAGE ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+/* ---------- ENVELOPE ---------- */
+.envelope-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.envelope.fancy {
+  width: 300px;
+  height: 180px;
+  position: relative;
+  perspective: 900px;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.25));
+}
+
+/* Envelope back */
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #b11226, #8f0e1e);
+  border-radius: 0 0 18px 18px;
+}
+
+/* Envelope front pocket */
+.env-front {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #c61c32, #a51428);
+  clip-path: polygon(
+    0 100%,
+    50% 58%,
+    100% 100%,
+    100% 0,
+    0 0
+  );
+  border-radius: 0 0 18px 18px;
+}
+
+/* Envelope flap */
+.env-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #d12a3f, #a5172a);
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+  backface-visibility: hidden;
+}
+
+/* Open effect */
+.envelope-wrapper:active .env-flap {
+  transform: rotateX(180deg);
+}
+
+.env-hint {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #b11226;
+  opacity: 0.85;
+}
+
+/* ---------- CARD ---------- */
+.card-container {
+  position: relative;
+  width: 100%;
+}
+
+.card {
+  background: #fffaf3;
+  padding: 26px;
+  border-radius: 16px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  opacity: 1;
+}
+
+/* Text */
+.card p {
+  margin-bottom: 14px;
+  line-height: 1.6;
+  color: #333;
+  font-size: 1rem;
+}
+
+.emphasis {
+  color: #b11226;
+  font-weight: bold;
+}
+
+.promise {
+  font-size: 1.05rem;
+}
+
+.signature {
+  display: block;
+  margin-top: 16px;
+  color: #b11226;
+  font-weight: bold;
+}
+
+/* ---------- CARD ACTIONS ---------- */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* Back button (quiet) */
+/* Back button — styled like Next, softer */
+.back-btn {
+  padding: 10px 22px;
+  border-radius: 24px;
+  border: 1px solid #ccc;
+  background: transparent;
+  color: #666;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.back-btn:hover {
+  background: #eee4d8;
+  border-color: #bbb;
+  color: #333;
+}
+
+.back-btn:active {
+  transform: scale(0.96);
+}
+
+
+/* Next button */
+.next-btn {
+  padding: 10px 22px;
+  border-radius: 24px;
+  border: 1px solid #b11226;
+  background: transparent;
+  color: #b11226;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.next-btn:hover {
+  background: #b11226;
+  color: #fff;
+}
+
+.next-btn:active {
+  transform: scale(0.96);
+}
+
+/* Final pause hides Next */
+.app.final .next-btn {
+  display: none;
+}
+
+.app.final .back-btn {
+  color: #999;
+}
+
+/* ---------- CARD ANIMATIONS ---------- */
+
+/* Entrance */
+.card-enter {
+  animation: cardIn 0.6s ease forwards;
+}
+
+/* Exit (Next) */
+.card-exit-next {
+  animation: cardOutNext 0.4s ease forwards;
+}
+
+/* Exit (Back) */
+.card-exit-back {
+  animation: cardOutBack 0.4s ease forwards;
+}
+
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardOutNext {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes cardOutBack {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 480px) {
+  .envelope.fancy {
+    width: 260px;
+    height: 160px;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
